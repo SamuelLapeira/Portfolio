@@ -1,13 +1,15 @@
 import { projects } from "../data/projects";
+import { useLang } from "../i18n";
 
 const Projects = () => {
+  const { t } = useLang();
   return (
     <section id="projects" className="scroll-mt-24">
       <p className="text-xs font-semibold tracking-widest uppercase text-[#86868b] mb-3">
-        Showcase
+        {t({ es: "Portfolio", en: "Showcase" })}
       </p>
       <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-12">
-        Featured Work
+        {t({ es: "Proyectos destacados", en: "Featured Work" })}
       </h2>
 
       <div className="space-y-8 bg-white/60 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.04)] border border-white/70 rounded-[2.5rem] p-8 md:p-12 shadow-sm transition-all duration-200 hover:shadow-md">
@@ -21,18 +23,18 @@ const Projects = () => {
             </h3>
 
             <p className="mt-4 text-[#86868b] text-base md:text-lg font-normal leading-relaxed max-w-3xl">
-              {project.description}
+              {t(project.description)}
             </p>
 
             <div className="mt-8 pt-6 border-t border-gray-100">
               <h4 className="text-xs font-semibold uppercase tracking-widest text-[#86868b] mb-4">
-                Key Features
+                {t({ es: "Puntos clave", en: "Key Features" })}
               </h4>
               <ul className="grid sm:grid-cols-2 gap-3 text-sm text-[#1d1d1f]">
                 {project.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2.5">
+                  <li key={feature.en} className="flex items-center gap-2.5">
                     <span className="text-gray-400 font-bold">✓</span>
-                    {feature}
+                    {t(feature)}
                   </li>
                 ))}
               </ul>

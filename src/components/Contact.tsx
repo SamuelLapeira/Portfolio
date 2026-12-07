@@ -1,16 +1,18 @@
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { useLang } from "../i18n";
 
 const Contact = () => {
+  const { t } = useLang();
   return (
     <section id="contact" className="scroll-mt-24 text-center max-w-xl mx-auto py-12">
       <p className="text-xs font-semibold tracking-widest uppercase text-[#86868b] mb-3">
-        Connect
+        {t({ es: "Conecta", en: "Connect" })}
       </p>
       <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-4">
-        Get In Touch
+        {t({ es: "Hablemos", en: "Get In Touch" })}
       </h2>
       <p className="text-[#86868b] font-normal text-base sm:text-lg tracking-tight mb-10">
-        I am currently open to new opportunities. Let's talk.
+        {t({ es: "Estoy abierto a nuevas oportunidades. Hablemos.", en: "I am currently open to new opportunities. Let's talk." })}
       </p>
 
       <div className="flex justify-center gap-5">

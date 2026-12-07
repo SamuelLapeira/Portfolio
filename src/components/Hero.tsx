@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 // 1. Importas la foto aquí arriba dándole un nombre (por ejemplo: fotoPerfil)
-import fotoPerfil from "../assets/foto.jpg"; 
+import fotoPerfil from "../assets/foto.jpg";
+import { useLang } from "../i18n";
 
 const Hero = () => {
+  const { t } = useLang();
   return (
     <section className="pt-32 min-h-[85vh] flex flex-col items-center justify-center text-center px-6">
       <motion.div
@@ -26,8 +28,9 @@ const Hero = () => {
             Samuel Lapeira Pérez
           </h1>
           <p className="text-[#86868b] text-xl sm:text-2xl font-normal max-w-2xl mx-auto leading-tight tracking-tight">
-            Full Stack Developer. <br className="hidden sm:inline" />
-            <span className="text-[#1d1d1f] font-medium">Desarrollo de Experiencias fluidas</span> y arquitecturas escalables.
+            {t({ es: "Desarrollador Full Stack.", en: "Full Stack Developer." })} <br className="hidden sm:inline" />
+            <span className="text-[#1d1d1f] font-medium">{t({ es: "Experiencias fluidas", en: "Smooth experiences" })}</span>{" "}
+            {t({ es: "y arquitecturas escalables.", en: "and scalable architectures." })}
         </p>
         </div>
 
@@ -36,14 +39,14 @@ const Hero = () => {
             href="#projects"
             className="w-full sm:w-auto bg-[#1d1d1f] hover:bg-black text-white px-8 py-3.5 rounded-full transition-colors duration-200 shadow-sm"
           >
-            View Projects
+            {t({ es: "Ver proyectos", en: "View Projects" })}
           </a>
 
           <a
             href="#contact"
             className="w-full sm:w-auto bg-[#f5f5f7] hover:bg-[#e5e5ea] text-[#1d1d1f] px-8 py-3.5 rounded-full transition-colors duration-200"
           >
-            Contact Me
+            {t({ es: "Contáctame", en: "Contact Me" })}
           </a>
         </div>
       </motion.div>
